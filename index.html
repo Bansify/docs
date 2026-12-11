@@ -16,7 +16,28 @@
           localStorage.getItem('bansify-theme') || 'light';
       } catch {}
     </script>
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bansify Docs",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "url": "https://docs.bansify.com/",
+  "description": "Source-based developer documentation for the Bansify ecosystem.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bansify",
+    "url": "https://bansify.com/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Bansify",
+    "url": "https://bansify.com/"
+  }
+}
+  </script>
+</head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
