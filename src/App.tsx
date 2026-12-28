@@ -1330,6 +1330,19 @@ export default function App() {
         doc?.description ||
           'Documentation, integration guides, and developer resources for the Bansify ecosystem.',
       );
+    // Self-referencing canonical per route (same URLs as public/sitemap.xml).
+    const canonicalPath = doc
+      ? `/docs/${doc.slug}`
+      : ({ '/': '/', '/products': '/products', '/guides': '/guides', '/repositories': '/repositories' }[
+          location.pathname
+        ] ?? '/');
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', `https://docs.bansify.com${canonicalPath}`);
   }, [location.pathname, location.hash]);
   return (
     <>
